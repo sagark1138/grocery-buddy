@@ -18,10 +18,14 @@ export function usePassphrase() {
   const { t } = useTranslation()
 
   // Dismissing the sheet any other way (swipe, close button) must still unblock the caller.
-  useEffect(
-    () => navigation.addListener('beforeRemove', () => settlePassphrase(null)),
-    [navigation],
-  )
+  useEffect(() => {
+    const unsubscribe = navigation.addListener('removed', () =>
+      settlePassphrase(null),
+    )
+    // Expo Router 58 emits `removed` after unmounting; keep the listener alive
+    // through that event before cleaning it up.
+    return () => queueMicrotask(unsubscribe)
+  }, [navigation])
 
   function validate(): string | null {
     const value = passphrase.value

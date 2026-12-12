@@ -1,7 +1,7 @@
 {
   "expo": {
     "name": "grocery-buddy",
-    "slug": "grocery-buddy",
+    "slug": "grocery-app",
     "version": "1.0.0",
     "orientation": "portrait",
     "icon": "./assets/images/icon.png",
@@ -22,7 +22,11 @@
       },
       "predictiveBackGestureEnabled": false,
       "package": "com.anonymous.expotemplateofflinefirst",
-      "versionCode": 1
+      "versionCode": 1,
+      "permissions": [
+        "android.permission.USE_BIOMETRIC",
+        "android.permission.USE_FINGERPRINT"
+      ]
     },
     "web": {
       "output": "static",
@@ -44,8 +48,7 @@
         "expo-build-properties",
         {
           "ios": {
-            "buildReactNativeFromSource": true,
-            "enableSceneSupport": true
+            "buildReactNativeFromSource": true
           }
         }
       ],
@@ -59,11 +62,19 @@
         {
           "faceIDPermission": "Allow $(PRODUCT_NAME) to use Face ID to protect your data exports."
         }
-      ]
+      ],
+      "expo-font"
     ],
     "experiments": {
       "reactCompiler": true,
       "typedRoutes": true
-    }
+    },
+    "extra": {
+      "router": {},
+      "eas": {
+        "projectId": "aa88e21e-6fdd-458f-a543-f91e0f8b8ee8"
+      }
+    },
+    "owner": "sagarkulkarni1138s-team"
   }
 }

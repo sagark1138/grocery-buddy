@@ -1,4 +1,4 @@
-import { NativeTabsProps } from 'expo-router/unstable-native-tabs'
+import { NativeTabsProps } from 'expo-router/native-tabs'
 import { useTheme } from './useTheme'
 
 export default function useTabTheme() {

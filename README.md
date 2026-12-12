@@ -2,8 +2,8 @@
 
 Offline-first Expo app template with Supabase sync, auth, theming and i18n. Reads and writes hit local storage first and sync in the background.
 
-![Expo SDK 57](https://img.shields.io/badge/Expo%20SDK-57-000020?logo=expo)
-![React Native 0.86](https://img.shields.io/badge/React%20Native-0.86-61dafb?logo=react)
+![Expo SDK 58](https://img.shields.io/badge/Expo%20SDK-58-000020?logo=expo)
+![React Native 0.88](https://img.shields.io/badge/React%20Native-0.88-61dafb?logo=react)
 ![License MIT](https://img.shields.io/badge/license-MIT-green)
 
 <!-- Add a screenshot or GIF here -->
@@ -31,9 +31,9 @@ Offline-first Expo app template with Supabase sync, auth, theming and i18n. Read
 
 | Package                                              | Purpose                                 | Docs                                                                    |
 | ---------------------------------------------------- | --------------------------------------- | ----------------------------------------------------------------------- |
-| Expo 57                                              | App platform and prebuild (CNG)         | [docs.expo.dev](https://docs.expo.dev)                                  |
-| expo-router 57                                       | File-based navigation                   | [docs](https://docs.expo.dev/router/introduction/)                      |
-| React Native 0.86 / React 19                         | UI runtime                              | [reactnative.dev](https://reactnative.dev)                              |
+| Expo 58                                              | App platform and prebuild (CNG)         | [docs.expo.dev](https://docs.expo.dev)                                  |
+| expo-router 58                                       | File-based navigation                   | [docs](https://docs.expo.dev/router/introduction/)                      |
+| React Native 0.88 / React 19.3                      | UI runtime                              | [reactnative.dev](https://reactnative.dev)                              |
 | @legendapp/state v3                                  | Observable state, persistence, sync     | [legendapp.com](https://legendapp.com/open-source/state/v3/)            |
 | `syncedSupabase`                                     | Legend-State plugin for Supabase tables | [docs](https://legendapp.com/open-source/state/v3/sync/supabase/)       |
 | @supabase/supabase-js                                | Auth, database, realtime                | [supabase.com/docs](https://supabase.com/docs)                          |
