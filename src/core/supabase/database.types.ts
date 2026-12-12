@@ -10,7 +10,7 @@ export type Database = {
   // Allows to automatically instantiate createClient with right options
   // instead of createClient<Database, { PostgrestVersion: 'XX' }>(URL, KEY)
   __InternalSupabase: {
-    PostgrestVersion: "14.18"
+    PostgrestVersion: "17.1"
   }
   graphql_public: {
     Tables: {
@@ -51,6 +51,7 @@ export type Database = {
           version: number
           workspace_id: string
         }
+        ComputedFields: never
         Insert: {
           archived_at?: string | null
           created_at?: string
@@ -97,6 +98,7 @@ export type Database = {
           prior_values: Json | null
           workspace_id: string
         }
+        ComputedFields: never
         Insert: {
           actor_display_name?: string | null
           actor_user_id?: string | null
@@ -145,6 +147,7 @@ export type Database = {
           version: number
           workspace_id: string
         }
+        ComputedFields: never
         Insert: {
           archived_at?: string | null
           created_at?: string
@@ -186,6 +189,7 @@ export type Database = {
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           deleted?: boolean
@@ -220,6 +224,7 @@ export type Database = {
           version: number
           workspace_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           deleted_at?: string | null
@@ -303,6 +308,7 @@ export type Database = {
           workspace_id: string
           workspace_timezone: string
         }
+        ComputedFields: never
         Insert: {
           closed_at?: string | null
           created_at?: string
@@ -366,6 +372,7 @@ export type Database = {
           version: number
           workspace_id: string
         }
+        ComputedFields: never
         Insert: {
           contents_per_package?: number | null
           created_at?: string
@@ -441,6 +448,7 @@ export type Database = {
           version: number
           workspace_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           deleted_at?: string | null
@@ -481,6 +489,7 @@ export type Database = {
           version: number
           workspace_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           deleted_at?: string | null
@@ -548,6 +557,7 @@ export type Database = {
           version: number
           workspace_id: string
         }
+        ComputedFields: never
         Insert: {
           aisle?: string | null
           canonical_unit_id: string
@@ -629,6 +639,7 @@ export type Database = {
           updated_at: string
           version: number
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           display_name?: string | null
@@ -666,6 +677,7 @@ export type Database = {
           rate_target_currency: string | null
           workspace_id: string
         }
+        ComputedFields: never
         Insert: {
           amount_minor: number
           conversion_rate?: number | null
@@ -738,6 +750,7 @@ export type Database = {
           unit_price_minor: number | null
           workspace_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           final_paid_minor: number
@@ -825,6 +838,7 @@ export type Database = {
           updated_at: string
           workspace_id: string
         }
+        ComputedFields: never
         Insert: {
           conversion_rate?: number | null
           created_at?: string
@@ -898,6 +912,7 @@ export type Database = {
           version: number
           workspace_id: string
         }
+        ComputedFields: never
         Insert: {
           archived_at?: string | null
           created_at?: string
@@ -940,9 +955,10 @@ export type Database = {
           id: string
           installation_id: string
           occurred_at: string
-          properties: Json
+          properties: NonNullable<Json>
           user_id: string | null
         }
+        ComputedFields: never
         Insert: {
           consent_policy_version: string
           event_name: string
@@ -950,7 +966,7 @@ export type Database = {
           id?: string
           installation_id: string
           occurred_at?: string
-          properties?: Json
+          properties?: NonNullable<Json>
           user_id?: string | null
         }
         Update: {
@@ -960,7 +976,7 @@ export type Database = {
           id?: string
           installation_id?: string
           occurred_at?: string
-          properties?: Json
+          properties?: NonNullable<Json>
           user_id?: string | null
         }
         Relationships: []
@@ -978,6 +994,7 @@ export type Database = {
           version: number
           workspace_id: string | null
         }
+        ComputedFields: never
         Insert: {
           code: string
           created_at?: string
@@ -1019,6 +1036,7 @@ export type Database = {
           user_id: string
           workspace_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           role?: Database["public"]["Enums"]["workspace_role"]
@@ -1056,6 +1074,7 @@ export type Database = {
           updated_at: string
           version: number
         }
+        ComputedFields: never
         Insert: {
           archived_at?: string | null
           created_at?: string
@@ -1092,7 +1111,7 @@ export type Database = {
     }
     Functions: {
       create_personal_workspace: { Args: { p_name?: string }; Returns: string }
-      delete_user: { Args: never; Returns: undefined }
+      delete_user: { Args: Record<PropertyKey, never>; Returns: undefined }
       has_workspace_role: {
         Args: {
           p_allowed_roles: Database["public"]["Enums"]["workspace_role"][]
