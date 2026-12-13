@@ -31,7 +31,7 @@ export default function HudHost() {
   const translateY = useSharedValue(0)
 
   const animatedStyle = useAnimatedStyle(() => ({
-    transform: [{ translateY: translateY.value }],
+    transform: [{ translateY: translateY.get() }],
   }))
 
   // JS-thread callbacks keep dismiss() callable without worklet plumbing.
@@ -39,7 +39,7 @@ export default function HudHost() {
     .runOnJS(true)
     .activeOffsetY(-8)
     .onUpdate((event) => {
-      translateY.value = Math.min(0, event.translationY)
+      translateY.set(Math.min(0, event.translationY))
     })
     .onEnd((event) => {
       if (
@@ -48,7 +48,7 @@ export default function HudHost() {
       ) {
         dismiss()
       }
-      translateY.value = withSpring(0)
+      translateY.set(withSpring(0))
     })
   const tap = Gesture.Tap()
     .runOnJS(true)

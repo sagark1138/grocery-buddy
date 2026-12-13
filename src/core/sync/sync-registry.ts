@@ -16,12 +16,17 @@ export const syncRowSchema = z.object({
 
 export type SyncRow = z.infer<typeof syncRowSchema>
 
+type Tables = Database['public']['Tables']
+type SyncTable = {
+  [Name in keyof Tables]: Tables[Name]['Row'] extends SyncRow ? Name : never
+}[keyof Tables]
+
 /**
  * Describes one offline-first entity store to the generic sync layer.
  * Features register themselves; core never imports from features.
  */
 export interface SyncTarget {
-  table: keyof Database['public']['Tables']
+  table: SyncTable
   /** Validates a row from an import file; must accept the base sync columns. */
   rowSchema: z.ZodType<SyncRow>
   /** AsyncStorage key used by the guest (signed-out) store. */

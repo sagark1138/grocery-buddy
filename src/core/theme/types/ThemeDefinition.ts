@@ -1,3 +1,5 @@
+import type { TextStyle } from 'react-native'
+
 export interface ThemeMetadata {
   id: string
   name: string
@@ -33,7 +35,7 @@ export interface ThemeColors {
 
 interface TypographyToken {
   fontSize: number
-  fontWeight: number
+  fontWeight: Extract<TextStyle['fontWeight'], number>
   lineHeight: number
   lineSpacing: number
 }
