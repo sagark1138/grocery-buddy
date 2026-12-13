@@ -262,6 +262,23 @@ Key derivation runs in JavaScript (`@noble/hashes`), so it takes a few seconds o
 | `npm run gen:licenses`            | Bundle production dependency licenses into the app               |
 | `npm run db:push`                 | Apply migrations to the linked project                           |
 
+## Spec-driven development
+
+OpenSpec keeps change proposals and requirements in `openspec/`. Its project
+context is in `openspec/config.yaml`, and the Codex and Claude workflows are
+installed in `.codex/` and `.claude/`. Install the [OpenSpec CLI](https://openspec.dev/docs/installation)
+on each development machine, then restart the coding assistant so it discovers
+the workflows.
+
+For a feature or behavior change, ask the assistant to propose it first. Review
+the proposal, specs, design, and task list in `openspec/changes/<change-name>/`
+before asking it to apply the change. After implementation, run
+`openspec validate --all` and ask the assistant to archive the completed change;
+the archived requirements become the source specs in `openspec/specs/`.
+With the installed workflows, use `$openspec-propose`, `$openspec-apply-change`,
+and `$openspec-archive-change` in Codex, or `/opsx:propose`, `/opsx:apply`, and
+`/opsx:archive` in Claude Code.
+
 ## Deployment
 
 - Build and submit with [EAS](https://docs.expo.dev/build/introduction/): `npx eas build`.

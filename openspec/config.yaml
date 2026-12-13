@@ -1,0 +1,11 @@
+schema: spec-driven
+
+context: |
+  Grocery Buddy is an Expo SDK 58 / React Native app using TypeScript and Expo Router.
+  Routes live in src/app; shared code lives outside that directory. Follow AGENTS.md
+  for repository instructions and current Expo documentation requirements.
+  The app uses local-first data in AsyncStorage with background Supabase sync.
+  Account for offline behavior, signed-out and signed-in data, and iOS and Android
+  when specifying changes that affect data or user flows.
+  Features depend on core; core discovers feature stores through the sync registry.
+  Run npx expo lint and npx tsc --noEmit for implementation changes.
